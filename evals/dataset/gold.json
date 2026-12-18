@@ -1,0 +1,615 @@
+{
+  "doc00_plain": {
+    "style": "plain",
+    "terms": {
+      "facility_limit": 75000000.0,
+      "advance_rate": 0.9,
+      "max_days_past_due": 60,
+      "min_fico": 640,
+      "max_term_months": 72,
+      "max_apr": 0.2999,
+      "max_original_principal": 35000.0,
+      "excluded_states": [
+        "IL",
+        "NJ"
+      ],
+      "max_obligor_concentration": 0.015,
+      "max_state_concentration": 0.2,
+      "dq_dpd_threshold": 30,
+      "max_delinquency_ratio": 0.08,
+      "min_wa_fico": 680
+    }
+  },
+  "doc01_formal": {
+    "style": "formal",
+    "terms": {
+      "facility_limit": 100000000.0,
+      "advance_rate": 0.9,
+      "max_days_past_due": 30,
+      "min_fico": 580,
+      "max_term_months": 72,
+      "max_apr": 0.2999,
+      "max_original_principal": 25000.0,
+      "excluded_states": [
+        "CO",
+        "MD",
+        "VT"
+      ],
+      "max_obligor_concentration": 0.01,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 60,
+      "max_delinquency_ratio": 0.08,
+      "min_wa_fico": 660
+    }
+  },
+  "doc02_hard": {
+    "style": "hard",
+    "terms": {
+      "facility_limit": 100000000.0,
+      "advance_rate": 0.875,
+      "max_days_past_due": 90,
+      "min_fico": 600,
+      "max_term_months": 48,
+      "max_apr": 0.25,
+      "max_original_principal": 50000.0,
+      "excluded_states": [
+        "VT"
+      ],
+      "max_obligor_concentration": 0.01,
+      "max_state_concentration": 0.15,
+      "dq_dpd_threshold": 60,
+      "max_delinquency_ratio": 0.06,
+      "min_wa_fico": 640
+    }
+  },
+  "doc03_plain": {
+    "style": "plain",
+    "terms": {
+      "facility_limit": 50000000.0,
+      "advance_rate": 0.85,
+      "max_days_past_due": 60,
+      "min_fico": 600,
+      "max_term_months": 36,
+      "max_apr": 0.36,
+      "max_original_principal": 50000.0,
+      "excluded_states": [
+        "AR",
+        "NJ",
+        "WV"
+      ],
+      "max_obligor_concentration": 0.01,
+      "max_state_concentration": 0.2,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.075,
+      "min_wa_fico": 680
+    }
+  },
+  "doc04_formal": {
+    "style": "formal",
+    "terms": {
+      "facility_limit": 100000000.0,
+      "advance_rate": 0.8,
+      "max_days_past_due": 60,
+      "min_fico": 660,
+      "max_term_months": 48,
+      "max_apr": 0.3,
+      "max_original_principal": 25000.0,
+      "excluded_states": [
+        "WV"
+      ],
+      "max_obligor_concentration": 0.015,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 30,
+      "max_delinquency_ratio": 0.05,
+      "min_wa_fico": 700
+    }
+  },
+  "doc05_hard": {
+    "style": "hard",
+    "terms": {
+      "facility_limit": 250000000.0,
+      "advance_rate": 0.825,
+      "max_days_past_due": 60,
+      "min_fico": 660,
+      "max_term_months": 72,
+      "max_apr": 0.25,
+      "max_original_principal": 40000.0,
+      "excluded_states": [
+        "AR",
+        "CO",
+        "MN"
+      ],
+      "max_obligor_concentration": 0.02,
+      "max_state_concentration": 0.15,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.05,
+      "min_wa_fico": 740
+    }
+  },
+  "doc06_plain": {
+    "style": "plain",
+    "terms": {
+      "facility_limit": 100000000.0,
+      "advance_rate": 0.8,
+      "max_days_past_due": 60,
+      "min_fico": 600,
+      "max_term_months": 48,
+      "max_apr": 0.3,
+      "max_original_principal": 35000.0,
+      "excluded_states": [
+        "MN",
+        "NY",
+        "WV"
+      ],
+      "max_obligor_concentration": 0.01,
+      "max_state_concentration": 0.2,
+      "dq_dpd_threshold": 30,
+      "max_delinquency_ratio": 0.05,
+      "min_wa_fico": 660
+    }
+  },
+  "doc07_formal": {
+    "style": "formal",
+    "terms": {
+      "facility_limit": 200000000.0,
+      "advance_rate": 0.8,
+      "max_days_past_due": 30,
+      "min_fico": 620,
+      "max_term_months": 48,
+      "max_apr": 0.25,
+      "max_original_principal": 50000.0,
+      "excluded_states": [
+        "WV"
+      ],
+      "max_obligor_concentration": 0.02,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 60,
+      "max_delinquency_ratio": 0.05,
+      "min_wa_fico": 660
+    }
+  },
+  "doc08_hard": {
+    "style": "hard",
+    "terms": {
+      "facility_limit": 250000000.0,
+      "advance_rate": 0.8,
+      "max_days_past_due": 90,
+      "min_fico": 620,
+      "max_term_months": 36,
+      "max_apr": 0.2999,
+      "max_original_principal": 25000.0,
+      "excluded_states": [],
+      "max_obligor_concentration": 0.02,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 60,
+      "max_delinquency_ratio": 0.05,
+      "min_wa_fico": 700
+    }
+  },
+  "doc09_plain": {
+    "style": "plain",
+    "terms": {
+      "facility_limit": 250000000.0,
+      "advance_rate": 0.9,
+      "max_days_past_due": 30,
+      "min_fico": 640,
+      "max_term_months": 72,
+      "max_apr": 0.2999,
+      "max_original_principal": 35000.0,
+      "excluded_states": [],
+      "max_obligor_concentration": 0.015,
+      "max_state_concentration": 0.2,
+      "dq_dpd_threshold": 60,
+      "max_delinquency_ratio": 0.05,
+      "min_wa_fico": 680
+    }
+  },
+  "doc10_formal": {
+    "style": "formal",
+    "terms": {
+      "facility_limit": 150000000.0,
+      "advance_rate": 0.875,
+      "max_days_past_due": 90,
+      "min_fico": 660,
+      "max_term_months": 72,
+      "max_apr": 0.2999,
+      "max_original_principal": 35000.0,
+      "excluded_states": [],
+      "max_obligor_concentration": 0.025,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 30,
+      "max_delinquency_ratio": 0.06,
+      "min_wa_fico": 700
+    }
+  },
+  "doc11_hard": {
+    "style": "hard",
+    "terms": {
+      "facility_limit": 250000000.0,
+      "advance_rate": 0.875,
+      "max_days_past_due": 60,
+      "min_fico": 580,
+      "max_term_months": 60,
+      "max_apr": 0.2999,
+      "max_original_principal": 25000.0,
+      "excluded_states": [
+        "NJ",
+        "VT",
+        "WV"
+      ],
+      "max_obligor_concentration": 0.025,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.075,
+      "min_wa_fico": 660
+    }
+  },
+  "doc12_plain": {
+    "style": "plain",
+    "terms": {
+      "facility_limit": 100000000.0,
+      "advance_rate": 0.875,
+      "max_days_past_due": 60,
+      "min_fico": 600,
+      "max_term_months": 48,
+      "max_apr": 0.2999,
+      "max_original_principal": 50000.0,
+      "excluded_states": [
+        "NY",
+        "VT",
+        "WV"
+      ],
+      "max_obligor_concentration": 0.025,
+      "max_state_concentration": 0.15,
+      "dq_dpd_threshold": 30,
+      "max_delinquency_ratio": 0.08,
+      "min_wa_fico": 660
+    }
+  },
+  "doc13_formal": {
+    "style": "formal",
+    "terms": {
+      "facility_limit": 150000000.0,
+      "advance_rate": 0.8,
+      "max_days_past_due": 60,
+      "min_fico": 600,
+      "max_term_months": 72,
+      "max_apr": 0.2999,
+      "max_original_principal": 40000.0,
+      "excluded_states": [],
+      "max_obligor_concentration": 0.01,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.075,
+      "min_wa_fico": 640
+    }
+  },
+  "doc14_hard": {
+    "style": "hard",
+    "terms": {
+      "facility_limit": 150000000.0,
+      "advance_rate": 0.9,
+      "max_days_past_due": 90,
+      "min_fico": 600,
+      "max_term_months": 48,
+      "max_apr": 0.36,
+      "max_original_principal": 50000.0,
+      "excluded_states": [
+        "MD",
+        "NY"
+      ],
+      "max_obligor_concentration": 0.02,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 30,
+      "max_delinquency_ratio": 0.08,
+      "min_wa_fico": 680
+    }
+  },
+  "doc15_plain": {
+    "style": "plain",
+    "terms": {
+      "facility_limit": 250000000.0,
+      "advance_rate": 0.85,
+      "max_days_past_due": 30,
+      "min_fico": 640,
+      "max_term_months": 72,
+      "max_apr": 0.25,
+      "max_original_principal": 25000.0,
+      "excluded_states": [
+        "AR",
+        "MD",
+        "MN"
+      ],
+      "max_obligor_concentration": 0.025,
+      "max_state_concentration": 0.2,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.08,
+      "min_wa_fico": 720
+    }
+  },
+  "doc16_formal": {
+    "style": "formal",
+    "terms": {
+      "facility_limit": 250000000.0,
+      "advance_rate": 0.8,
+      "max_days_past_due": 60,
+      "min_fico": 660,
+      "max_term_months": 60,
+      "max_apr": 0.36,
+      "max_original_principal": 25000.0,
+      "excluded_states": [
+        "AR",
+        "VT"
+      ],
+      "max_obligor_concentration": 0.025,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.08,
+      "min_wa_fico": 740
+    }
+  },
+  "doc17_hard": {
+    "style": "hard",
+    "terms": {
+      "facility_limit": 100000000.0,
+      "advance_rate": 0.85,
+      "max_days_past_due": 60,
+      "min_fico": 600,
+      "max_term_months": 36,
+      "max_apr": 0.3,
+      "max_original_principal": 40000.0,
+      "excluded_states": [],
+      "max_obligor_concentration": 0.01,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.075,
+      "min_wa_fico": 660
+    }
+  },
+  "doc18_plain": {
+    "style": "plain",
+    "terms": {
+      "facility_limit": 75000000.0,
+      "advance_rate": 0.825,
+      "max_days_past_due": 60,
+      "min_fico": 580,
+      "max_term_months": 72,
+      "max_apr": 0.2999,
+      "max_original_principal": 25000.0,
+      "excluded_states": [
+        "CO"
+      ],
+      "max_obligor_concentration": 0.025,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.06,
+      "min_wa_fico": 620
+    }
+  },
+  "doc19_formal": {
+    "style": "formal",
+    "terms": {
+      "facility_limit": 75000000.0,
+      "advance_rate": 0.875,
+      "max_days_past_due": 30,
+      "min_fico": 600,
+      "max_term_months": 48,
+      "max_apr": 0.3,
+      "max_original_principal": 50000.0,
+      "excluded_states": [],
+      "max_obligor_concentration": 0.025,
+      "max_state_concentration": 0.2,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.075,
+      "min_wa_fico": 640
+    }
+  },
+  "doc20_hard": {
+    "style": "hard",
+    "terms": {
+      "facility_limit": 75000000.0,
+      "advance_rate": 0.9,
+      "max_days_past_due": 30,
+      "min_fico": 640,
+      "max_term_months": 60,
+      "max_apr": 0.3,
+      "max_original_principal": 50000.0,
+      "excluded_states": [
+        "MD",
+        "MN",
+        "VT"
+      ],
+      "max_obligor_concentration": 0.02,
+      "max_state_concentration": 0.2,
+      "dq_dpd_threshold": 60,
+      "max_delinquency_ratio": 0.08,
+      "min_wa_fico": 680
+    }
+  },
+  "doc21_plain": {
+    "style": "plain",
+    "terms": {
+      "facility_limit": 200000000.0,
+      "advance_rate": 0.875,
+      "max_days_past_due": 90,
+      "min_fico": 660,
+      "max_term_months": 72,
+      "max_apr": 0.36,
+      "max_original_principal": 40000.0,
+      "excluded_states": [
+        "MN"
+      ],
+      "max_obligor_concentration": 0.01,
+      "max_state_concentration": 0.15,
+      "dq_dpd_threshold": 30,
+      "max_delinquency_ratio": 0.08,
+      "min_wa_fico": 720
+    }
+  },
+  "doc22_formal": {
+    "style": "formal",
+    "terms": {
+      "facility_limit": 200000000.0,
+      "advance_rate": 0.8,
+      "max_days_past_due": 30,
+      "min_fico": 660,
+      "max_term_months": 60,
+      "max_apr": 0.2999,
+      "max_original_principal": 50000.0,
+      "excluded_states": [
+        "IL",
+        "MD"
+      ],
+      "max_obligor_concentration": 0.01,
+      "max_state_concentration": 0.2,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.08,
+      "min_wa_fico": 740
+    }
+  },
+  "doc23_hard": {
+    "style": "hard",
+    "terms": {
+      "facility_limit": 100000000.0,
+      "advance_rate": 0.8,
+      "max_days_past_due": 60,
+      "min_fico": 640,
+      "max_term_months": 72,
+      "max_apr": 0.3,
+      "max_original_principal": 40000.0,
+      "excluded_states": [
+        "MD"
+      ],
+      "max_obligor_concentration": 0.02,
+      "max_state_concentration": 0.2,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.08,
+      "min_wa_fico": 700
+    }
+  },
+  "doc24_plain": {
+    "style": "plain",
+    "terms": {
+      "facility_limit": 150000000.0,
+      "advance_rate": 0.9,
+      "max_days_past_due": 30,
+      "min_fico": 640,
+      "max_term_months": 60,
+      "max_apr": 0.3,
+      "max_original_principal": 50000.0,
+      "excluded_states": [
+        "AR",
+        "IL"
+      ],
+      "max_obligor_concentration": 0.01,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.06,
+      "min_wa_fico": 700
+    }
+  },
+  "doc25_formal": {
+    "style": "formal",
+    "terms": {
+      "facility_limit": 75000000.0,
+      "advance_rate": 0.825,
+      "max_days_past_due": 30,
+      "min_fico": 580,
+      "max_term_months": 72,
+      "max_apr": 0.3,
+      "max_original_principal": 50000.0,
+      "excluded_states": [
+        "CO"
+      ],
+      "max_obligor_concentration": 0.02,
+      "max_state_concentration": 0.15,
+      "dq_dpd_threshold": 60,
+      "max_delinquency_ratio": 0.075,
+      "min_wa_fico": 660
+    }
+  },
+  "doc26_hard": {
+    "style": "hard",
+    "terms": {
+      "facility_limit": 150000000.0,
+      "advance_rate": 0.875,
+      "max_days_past_due": 30,
+      "min_fico": 620,
+      "max_term_months": 60,
+      "max_apr": 0.25,
+      "max_original_principal": 25000.0,
+      "excluded_states": [
+        "AR",
+        "MN",
+        "WV"
+      ],
+      "max_obligor_concentration": 0.025,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.075,
+      "min_wa_fico": 680
+    }
+  },
+  "doc27_plain": {
+    "style": "plain",
+    "terms": {
+      "facility_limit": 250000000.0,
+      "advance_rate": 0.875,
+      "max_days_past_due": 30,
+      "min_fico": 580,
+      "max_term_months": 36,
+      "max_apr": 0.25,
+      "max_original_principal": 40000.0,
+      "excluded_states": [
+        "MN",
+        "NY",
+        "WV"
+      ],
+      "max_obligor_concentration": 0.02,
+      "max_state_concentration": 0.25,
+      "dq_dpd_threshold": 60,
+      "max_delinquency_ratio": 0.075,
+      "min_wa_fico": 640
+    }
+  },
+  "doc28_formal": {
+    "style": "formal",
+    "terms": {
+      "facility_limit": 100000000.0,
+      "advance_rate": 0.9,
+      "max_days_past_due": 60,
+      "min_fico": 620,
+      "max_term_months": 72,
+      "max_apr": 0.2999,
+      "max_original_principal": 25000.0,
+      "excluded_states": [
+        "NJ"
+      ],
+      "max_obligor_concentration": 0.01,
+      "max_state_concentration": 0.15,
+      "dq_dpd_threshold": 90,
+      "max_delinquency_ratio": 0.05,
+      "min_wa_fico": 660
+    }
+  },
+  "doc29_hard": {
+    "style": "hard",
+    "terms": {
+      "facility_limit": 200000000.0,
+      "advance_rate": 0.9,
+      "max_days_past_due": 90,
+      "min_fico": 660,
+      "max_term_months": 72,
+      "max_apr": 0.3,
+      "max_original_principal": 50000.0,
+      "excluded_states": [
+        "AR"
+      ],
+      "max_obligor_concentration": 0.02,
+      "max_state_concentration": 0.15,
+      "dq_dpd_threshold": 60,
+      "max_delinquency_ratio": 0.075,
+      "min_wa_fico": 720
+    }
+  }
+}

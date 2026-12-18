@@ -1,0 +1,51 @@
+LOAN AND SECURITY AGREEMENT
+
+dated as of March 3, 2026, among CEDAR FUNDING I, LLC, as Borrower, the Lenders party hereto, and SYNTHETIC CAPITAL AGENT, LLC, as Administrative Agent.
+
+THIS IS A SYNTHETIC DOCUMENT GENERATED FOR SOFTWARE TESTING. IT DESCRIBES NO REAL TRANSACTION.
+
+Section 1.01 Definitions.
+
+"Advance Rate" means eighty percent (80%).
+
+"Borrowing Base" means, as of any date of determination, the product of (a) the Advance Rate and (b) the Eligible Pool Balance minus the Excess Concentration Amount.
+
+"Delinquent Receivable" means any Receivable as to which any payment, or part thereof, remains unpaid for ninety (90) or more days from the original due date for such payment.
+
+"Eligible Pool Balance" means the aggregate Outstanding Principal Balance of all Eligible Receivables.
+
+"Eligible Receivable" means a Receivable that satisfies each of the following criteria:
+(a) no payment thereunder is more than thirty (30) days past due;
+(b) the Obligor had a FICO score of not less than six hundred sixty (660) at origination;
+(c) it has an original term to maturity of not more than sixty (60) months;
+(d) it bears an annual percentage rate not exceeding 29.99%;
+(e) its original principal balance does not exceed Fifty Thousand Dollars ($50,000);
+(f) it has not been charged off by the Servicer in accordance with the Credit and Collection Policy;
+(g) it is denominated and payable in Dollars;
+(h) the Obligor thereof is not a resident of IL or MD;
+
+"Excess Concentration Amount" means the sum of the amounts by which the Eligible Receivables exceed the concentration limits set forth in Schedule I.
+
+"Maximum Facility Amount" means Two Hundred Million Dollars ($200,000,000), as such amount may be reduced pursuant to Section 2.04.
+
+Section 2.04 Reduction of Commitments.
+
+The Borrower may, upon not less than five (5) Business Days' notice to the Administrative Agent, reduce the Commitments in a minimum amount of Five Million Dollars ($5,000,000).
+
+Section 5.01 Reporting.
+
+The Borrower shall deliver (a) within one hundred twenty (120) days after the end of each fiscal year, audited financial statements; (b) within forty-five (45) days after the end of each fiscal quarter, unaudited financial statements; and (c) on or before the fifteenth day of each calendar month, a Borrowing Base Certificate.
+
+Section 7.01 Financial Covenants.
+
+The Borrower shall not permit:
+(a) the Delinquency Ratio, being the Outstanding Principal Balance of all Delinquent Receivables divided by the Outstanding Principal Balance of all Receivables that have not been charged off, to exceed eight percent (8%) as of the last day of any calendar month; or
+(b) the weighted average FICO score of the Eligible Receivables to be less than seven hundred forty (740) as of any date of determination.
+
+SCHEDULE I - CONCENTRATION LIMITS
+
+
+
+Single Obligor: the aggregate Outstanding Principal Balance of Eligible Receivables owed by any single Obligor shall not exceed one percent (1%) of the Eligible Pool Balance.
+
+Single State: the aggregate Outstanding Principal Balance of Eligible Receivables owed by Obligors resident in any single State shall not exceed twenty percent (20%) of the Eligible Pool Balance.
