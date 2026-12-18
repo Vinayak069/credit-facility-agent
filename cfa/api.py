@@ -29,6 +29,8 @@ store = RunStore(os.environ.get("CFA_DB", str(ROOT / "runs.db")))
 
 
 def _agent_available() -> bool:
+    if os.environ.get("CFA_BACKEND") == "ollama":
+        return True
     return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")
                 or os.environ.get("CFA_AGENT_ENABLED"))
 
@@ -80,7 +82,7 @@ def create_run(
     if extractor not in ("rules", "agent"):
         raise HTTPException(400, "extractor must be 'rules' or 'agent'")
     if extractor == "agent" and not _agent_available():
-        raise HTTPException(400, "agent extractor needs ANTHROPIC_API_KEY set on the server")
+        raise HTTPException(400, "agent extractor needs ANTHROPIC_API_KEY, or CFA_BACKEND=ollama for a local model")
     a_name, a_text = _read_input(agreement, agreement_sample, "agreement")
     t_name, t_text = _read_input(tape, tape_sample, "tape")
     try:

@@ -132,6 +132,18 @@ class AnthropicClient:
         )
 
 
+def make_client(backend: str | None = None, model: str | None = None) -> LLMClient:
+    """Pick the model backend: 'anthropic' (default) or 'ollama' (local, free)."""
+    backend = backend or os.environ.get("CFA_BACKEND", "anthropic")
+    if backend == "ollama":
+        from .llm_ollama import OllamaClient
+
+        return OllamaClient(model=model) if model else OllamaClient()
+    if backend == "anthropic":
+        return AnthropicClient(model=model) if model else AnthropicClient()
+    raise ValueError(f"unknown backend '{backend}' (use 'anthropic' or 'ollama')")
+
+
 @dataclass
 class AgentResult:
     terms: dict[str, ExtractedTerm]

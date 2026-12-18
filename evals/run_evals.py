@@ -3,6 +3,7 @@
     python evals/run_evals.py --extractor rules
     python evals/run_evals.py --extractor agent            # needs ANTHROPIC_API_KEY, ~30 agent runs
     python evals/run_evals.py --extractor agent --limit 6  # cheaper smoke run
+    python evals/run_evals.py --extractor agent --backend ollama --model qwen3:8b   # free, local
 
 Metrics
   field accuracy   share of (document, field) pairs whose value equals the gold value
@@ -48,6 +49,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--extractor", choices=["rules", "agent"], default="rules")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--backend", choices=["anthropic", "ollama"], default=None,
+                    help="model backend for the agent (default: $CFA_BACKEND or anthropic)")
+    ap.add_argument("--model", default=None, help="model name for the chosen backend")
     args = ap.parse_args()
 
     ds = ROOT / "evals" / "dataset"
@@ -60,11 +64,16 @@ def main():
     per_style = defaultdict(lambda: [0, 0])
     rows = []
     totals = defaultdict(float)
+    client = None
+    if args.extractor == "agent":
+        from cfa.agent import make_client
+
+        client = make_client(args.backend, args.model)
     t_start = time.time()
     for doc_id in docs:
         g = gold[doc_id]
         agreement = Agreement.parse((ds / f"{doc_id}.txt").read_text())
-        ex = extract_terms(agreement, args.extractor)
+        ex = extract_terms(agreement, args.extractor, client)
         terms = ex["terms"]
         errors = []
         for f in FIELDS:
@@ -105,6 +114,7 @@ def main():
     bb_errs = [r["bb_rel_error"] for r in rows if r["bb_rel_error"] is not None]
     summary = {
         "extractor": args.extractor,
+        "model": getattr(client, "model", None),
         "documents": len(docs),
         "field_accuracy": round(correct / n_fields, 4),
         "doc_accuracy": round(sum(r["all_correct"] for r in rows) / len(rows), 4),
@@ -122,13 +132,15 @@ def main():
     }
     if totals["input_tokens"]:
         summary["tokens"] = {"input": int(totals["input_tokens"]), "output": int(totals["output_tokens"])}
+    if totals["input_tokens"] and type(client).__name__ == "AnthropicClient":
         summary["est_cost_usd"] = round(totals["input_tokens"] / 1e6 * PRICE_PER_MTOK["input"]
                                         + totals["output_tokens"] / 1e6 * PRICE_PER_MTOK["output"], 2)
 
     out = ROOT / "evals" / "results"
     out.mkdir(exist_ok=True)
-    (out / f"{args.extractor}_summary.json").write_text(json.dumps(summary, indent=2))
-    with open(out / f"{args.extractor}_docs.jsonl", "w") as fh:
+    tag = args.extractor if args.extractor == "rules" else f"agent_{type(client).__name__.replace('Client', '').lower()}"
+    (out / f"{tag}_summary.json").write_text(json.dumps(summary, indent=2))
+    with open(out / f"{tag}_docs.jsonl", "w") as fh:
         for r in rows:
             fh.write(json.dumps(r) + "\n")
     print(json.dumps(summary, indent=2))

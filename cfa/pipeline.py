@@ -17,11 +17,13 @@ def extract_terms(agreement: Agreement, extractor: str, client=None) -> dict:
         return {"terms": extract_rules(agreement), "trace": [], "notes": "", "error": None,
                 "usage": None, "seconds": round(time.time() - t0, 3)}
     if extractor == "agent":
-        from .agent import AnthropicClient, run_agent
+        from .agent import make_client, run_agent
 
-        res = run_agent(agreement, client or AnthropicClient())
+        client = client or make_client()
+        res = run_agent(agreement, client)
         return {"terms": res.terms, "trace": res.trace, "notes": res.notes, "error": res.error,
-                "usage": {"input_tokens": res.input_tokens, "output_tokens": res.output_tokens},
+                "usage": {"input_tokens": res.input_tokens, "output_tokens": res.output_tokens,
+                          "model": getattr(client, "model", None)},
                 "seconds": res.seconds}
     raise ValueError(f"unknown extractor '{extractor}'")
 

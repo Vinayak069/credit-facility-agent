@@ -40,6 +40,9 @@ loan tape (.csv) ──► tape validation ──► engine ──► eligibilit
                                                    covenant tests
 ```
 
+* **Two model backends for the agent.** The Anthropic Messages API, or any
+  tool-calling open model served locally by Ollama (`cfa/llm_ollama.py`
+  translates the message format both ways, so the agent loop is identical).
 * **Two extractors.** A rule baseline (regex + number parsing, free, offline)
   and a tool-using LLM agent. Both go through the same citation check, so they
   are scored the same way.
@@ -98,21 +101,25 @@ delinquency threshold. A wrong advance rate moved the borrowing base by up to
 16.7%. Those wrong values are still correctly *cited*, which is the point of
 the eval: a citation check catches invented numbers, not misread clauses.
 
-The agent is scored with the same script:
+The agent is scored with the same script, on a hosted model or a free local one:
 
 ```bash
+# hosted (Anthropic API)
 export ANTHROPIC_API_KEY=...
-python evals/run_evals.py --extractor agent --limit 6   # quick check
-python evals/run_evals.py --extractor agent             # all 30; prints tokens and estimated cost
+python evals/run_evals.py --extractor agent --limit 6   # quick check; prints tokens and estimated cost
+
+# local, free (Ollama)
+ollama pull qwen3:8b
+python evals/run_evals.py --extractor agent --backend ollama --model qwen3:8b --limit 6
 ```
 
-Results are written to `evals/results/`.
+Results are written to `evals/results/`, one file per backend.
 
 ## Run it
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                                   # 63 tests, no network needed
+pytest -q                                   # 67 tests, no network needed
 python evals/run_evals.py --extractor rules
 
 cd web && npm ci && npm run build && cd ..
@@ -120,8 +127,10 @@ uvicorn cfa.api:app --port 8000             # open http://localhost:8000
 ```
 
 For UI development run `npm run dev` in `web/` (it proxies `/api` to port 8000).
-Set `ANTHROPIC_API_KEY` before starting the server to enable the agent
-extractor; `CFA_MODEL` overrides the model.
+To enable the agent extractor in the UI, start the server with either
+`ANTHROPIC_API_KEY` set (`CFA_MODEL` overrides the model) or
+`CFA_BACKEND=ollama` with Ollama running (`CFA_OLLAMA_MODEL` overrides the
+default `qwen3:8b`).
 
 Regenerate the synthetic data with `python data/make_data.py`.
 
@@ -146,7 +155,8 @@ check, tape validation, the engine against a seven-loan tape worked out by hand
 (`tests/test_engine.py` has the arithmetic in its docstring), the rule
 baseline, the API, and the agent loop against a scripted fake model: a
 rejected quote that is then corrected, parallel tool calls answered in one
-message, bad section ids, refusals and the turn limit.
+message, bad section ids, refusals and the turn limit. The Ollama adapter is
+tested end to end against a fake local server.
 
 ## Limits
 
@@ -167,7 +177,8 @@ cfa/agreement.py      section parsing and keyword search
 cfa/numbers.py        numbers in digits and words
 cfa/grounding.py      citation check and state-name matching
 cfa/extract_rules.py  rule baseline
-cfa/agent.py          tool definitions and the agent loop
+cfa/agent.py          tool definitions, the agent loop, backend selection
+cfa/llm_ollama.py     local-model backend (Ollama)
 cfa/tape.py           loan tape parsing and validation
 cfa/engine.py         eligibility, concentrations, borrowing base, covenants
 cfa/pipeline.py       extraction + review overrides + engine

@@ -71,7 +71,7 @@ export default function NewRun({ onDone, onError }: Props) {
           <select value={extractor} onChange={(e) => setExtractor(e.target.value as "rules" | "agent")}>
             <option value="rules">Rule baseline (offline)</option>
             <option value="agent" disabled={!agentAvailable}>
-              LLM agent {agentAvailable ? "" : "(set ANTHROPIC_API_KEY)"}
+              LLM agent {agentAvailable ? "" : "(server needs an API key or CFA_BACKEND=ollama)"}
             </option>
           </select>
         </label>

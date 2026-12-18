@@ -1,5 +1,6 @@
 {
   "extractor": "rules",
+  "model": null,
   "documents": 30,
   "field_accuracy": 0.9231,
   "doc_accuracy": 0.6667,
@@ -31,5 +32,5 @@
   "bb_rel_error_mean": 0.0484,
   "bb_rel_error_max": 0.1674,
   "docs_with_bb_error_over_1pct": 10,
-  "wall_seconds": 0.45
+  "wall_seconds": 0.48
 }
