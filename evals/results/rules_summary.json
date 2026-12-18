@@ -1,0 +1,35 @@
+{
+  "extractor": "rules",
+  "documents": 30,
+  "field_accuracy": 0.9231,
+  "doc_accuracy": 0.6667,
+  "doc_accuracy_by_style": {
+    "formal": "10/10",
+    "hard": "0/10",
+    "plain": "10/10"
+  },
+  "field_accuracy_by_field": {
+    "facility_limit": "30/30",
+    "advance_rate": "20/30",
+    "max_days_past_due": "20/30",
+    "min_fico": "30/30",
+    "max_term_months": "30/30",
+    "max_apr": "30/30",
+    "max_original_principal": "30/30",
+    "excluded_states": "30/30",
+    "max_obligor_concentration": "30/30",
+    "max_state_concentration": "30/30",
+    "dq_dpd_threshold": "20/30",
+    "max_delinquency_ratio": "30/30",
+    "min_wa_fico": "30/30"
+  },
+  "grounded_share_of_recorded": 1.0,
+  "wrong_but_grounded_fields": 30,
+  "wrong_but_grounded_flagged_for_review": 20,
+  "correct_fields_flagged_for_review": 0,
+  "docs_without_borrowing_base": 0,
+  "bb_rel_error_mean": 0.0484,
+  "bb_rel_error_max": 0.1674,
+  "docs_with_bb_error_over_1pct": 10,
+  "wall_seconds": 0.45
+}
